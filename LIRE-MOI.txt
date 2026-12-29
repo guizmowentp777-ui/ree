@@ -1,0 +1,89 @@
+Ô FIL D’ART MONY
+Préparer le cadeau et ouvrir le site
+
+1. Voir le site sans le publier
+
+Ouvre APERCU.html dans un navigateur. Les photos et les polices sont intégrées. Tu peux présenter ce fichier à Nathalie sur ordinateur ou téléphone avant de rendre le site public. Les envois sont désactivés dans cet aperçu. Les liens externes renvoient vers les véritables services de l’atelier.
+
+2. Mettre la version complète sur Netlify
+
+• Fais valider la publication par Nathalie, notamment la réutilisation des photos et du logo, les coordonnées, le récit à la première personne, les tarifs et les mentions. Son site et sa boutique existent déjà. Ce projet est distinct. Garde son domaine actuel intact pour ne pas interrompre la boutique.
+• Connecte-toi au compte Netlify qui hébergera le projet. Va sur https://app.netlify.com/drop et dépose le dossier décompressé O-Fil-d-Art-Mony, celui qui contient netlify.toml et package.json. Laisse Netlify exécuter la compilation. Cette opération publie le site. Un simple hébergement de fichiers statiques est insuffisant.
+• Ouvre les paramètres du projet, puis Environment variables. Ajoute ADMIN_PASSWORD avec un mot de passe unique et aléatoire de 16 à 256 caractères, accessible aux Functions en production. Conserve-le dans un gestionnaire de mots de passe. Ne l’inscris dans aucun fichier du projet.
+• Relance le déploiement dans Deploys après toute modification des variables. Si l’interface de dépôt ne propose pas de relance, redépose le dossier dans les déploiements du MÊME projet. Vérifie que les fonctions atelier et nettoyage figurent dans les fonctions déployées.
+• Ajoute /admin à l’adresse HTTPS du site. Connecte-toi avec le mot de passe choisi. Sans ce réglage, l’espace privé reste fermé et les visiteurs sont orientés vers l’e-mail de l’atelier.
+• Fais une demande d’essai, vérifie la référence et les photos dans Demandes, puis supprime-la. Confie le contrôle du compte et des demandes à Nathalie avant d’accepter des messages réels. Active la double authentification du compte Netlify.
+
+Si Netlify Drop ne propose pas la compilation du projet, importe le dossier dans un dépôt Git privé puis utilise « Import an existing project » sur Netlify. Renseigne ADMIN_PASSWORD avant le premier déploiement. Netlify lit netlify.toml automatiquement. Autre possibilité sur ordinateur avec Node.js 22.12 ou ultérieur, depuis le dossier du projet :
+
+  npm ci
+  npx netlify-cli login
+  npx netlify-cli deploy --prod
+
+Choisis le projet voulu à l’invite. Pour une nouvelle création par la ligne de commande, ajoute ensuite la variable dans Netlify et relance la dernière commande dans le même dossier. Le dossier publié est dist, généré par npm run build. Les deux fonctions de netlify/functions sont indispensables. Le fichier APERCU.html et ce guide restent hors du dossier publié.
+
+3. Utilisation de l’espace privé
+
+Demandes     Lis les messages et devis, télécharge une photo ou la fiche, réponds par e-mail, change le statut et consulte l’historique.
+Créations    Ajoute jusqu’à huit photos par pièce. La première sert de couverture. Les deux premières créations mises en avant suivent le visuel d’accueil dans le carrousel. Les trois premières figurent plus bas.
+Prestations  Modifie les tarifs et les textes ou masque une prestation. Pense à ajuster également les autres textes qui citent cette activité.
+Site         Modifie les coordonnées, les principaux textes, les visuels, les réseaux et les mentions. Mets à jour les crédits en cas de remplacement du visuel d’ouverture.
+Sauvegardes  Restaure les versions de la vitrine conservées 30 jours. Télécharge régulièrement les deux exports JSON et conserve-les chiffrés, avec le ZIP initial. Un export des demandes contient les coordonnées et photos privées. Leur réimportation après perte complète du projet requiert une intervention technique. Les demandes effacées ne sont pas restaurées avec la vitrine.
+
+L’atelier dispose d’un seul accès de gestion. Pour changer le mot de passe, remplace ADMIN_PASSWORD puis redéploie. Restreins l’accès aux anciens déploiements et supprime ceux qui ne servent plus si un mot de passe est compromis.
+
+4. Stockage et alertes
+
+Netlify Functions assure le rendu des pages et les formulaires. Netlify Blobs stocke le catalogue, les demandes, leur historique et les photos. Le stockage est lié au projet. Il ne faut pas recréer le projet pour une mise à jour. Aucun compte de base de données supplémentaire n’est nécessaire. Consulte les quotas de ton offre Netlify.
+
+La confirmation s’affiche une fois le message enregistré. Une nouvelle tentative à contenu identique dans la même page réutilise la même référence. En cas d’échec, les champs restent disponibles dans l’onglet. Un formulaire non envoyé n’est pas sauvegardé après la fermeture de la page. Les clients peuvent joindre quatre images JPEG, PNG ou WebP de 15 Mo chacune avant compression et réencodage.
+
+L’espace Demandes fonctionne sans service d’e-mail. Pour envoyer une alerte à l’atelier, configure au choix un compte Resend et un expéditeur vérifié. Ajoute ces trois variables aux fonctions et redéploie.
+
+  RESEND_API_KEY    clé privée Resend
+  NOTIFY_FROM       adresse d’expédition vérifiée
+  NOTIFY_TO         adresse de réception choisie par Nathalie
+
+L’alerte ne contient ni coordonnées du client ni pièce jointe. Un échec de notification ne supprime pas la demande. Vérifie régulièrement la boîte privée.
+
+5. Points à valider avec l’atelier
+
+Les coordonnées, le logo, les visuels de la galerie, le portrait et le parcours reprennent les publications de l’atelier. L’image de la machine en ouverture est une illustration créée par IA, distincte du portfolio. La palette bordeaux et rose est une proposition graphique. Les textes ont été rédigés pour ce projet. Aucun avis client ni horaire n’a été inventé.
+
+Vérifier notamment le forfait de 25 € d’étude des housses déduit à la commande et le tarif d’ourlet 2026 avant publication. Le formulaire ne facture rien et ne crée aucune commande. Le bouton Boutique renvoie au site commercial existant.
+
+Les mentions et la politique proposées doivent être relues et complétées selon la situation réelle de l’entreprise, le responsable de publication, la médiation, les contrats avec les prestataires et les transferts de données. Le site d’origine donne un SIRET incomplet. Seul le SIREN de neuf chiffres est repris. Aucun traceur publicitaire n’a été ajouté. Le cookie de gestion expire après huit heures.
+
+La conservation proposée pour les demandes est de douze mois après leur dernière mise à jour, avec une purge programmée chaque jour à 03 h 16 UTC en production. Vérifier ce délai avec Nathalie, le fonctionnement de la tâche nettoyage et la gestion des copies exportées. Archiver séparément les pièces nécessaires aux obligations commerciales. Le réglage technique de purge est dans server/data.mjs. Le texte associé est dans server/render.mjs.
+
+6. Contrôles effectués hors ligne
+
+Les six rubriques et les deux pages d’information ont été contrôlées localement. Les essais incluent les largeurs de 320, 390, 430 et 768 pixels en émulation et le format ordinateur. Le menu, les filtres, la galerie, le préremplissage, l’ajout et le retrait de photos, les envois des deux formulaires et les confirmations ont été vérifiés sur le serveur local. Les fonctions de gestion et la persistance ont été testées avec l’émulateur officiel Netlify Blobs. Le paquet des deux fonctions a été produit en local avec l’outil de Netlify.
+
+Aucune publication, modification du site d’origine, commande, réservation de domaine ou notification réelle. Les tests locaux ne vérifient ni la configuration de ton compte Netlify ni la livraison des alertes. Pas de certification juridique ou d’audit de sécurité indépendant.
+
+Pour relancer les huit tests avec Node.js 22.12 ou plus récent, lance npm ci puis npm test. npm run dev lance une version locale avec un stockage séparé et sans envoi d’e-mails. Pour tester la gestion localement, renseigne ADMIN_PASSWORD dans l’environnement de ce processus. node tests/preview.mjs régénère l’aperçu à partir du contenu initial uniquement.
+
+7. Références utiles
+
+Profil fourni et site associé
+https://www.facebook.com/ofildartmony/
+https://ofildartmony.fr/
+https://ofildartmony.fr/a-propos/
+https://ofildartmony.fr/housses-sur-mesure-van-amenage-couture-artisanale/
+https://ofildartmony.fr/creations-sur-mesure/
+https://ofildartmony.fr/retouches/
+https://ofildartmony.fr/boutique/
+https://ofildartmony.fr/mentions-legales/
+https://www.societe.com/entreprises/11190_LUC%20SUR%20AUDE.html
+
+Hébergement et données
+https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/
+https://docs.netlify.com/build/functions/environment-variables/
+https://docs.netlify.com/build/data-and-storage/netlify-blobs/
+https://www.netlify.com/legal/terms-of-use/
+https://www.netlify.com/pdf/self-serve-subscription-agreement.pdf
+https://www.netlify.com/privacy/
+https://entreprendre.service-public.gouv.fr/vosdroits/F37351
+https://www.cnil.fr/fr/exemple-dinformation-de-prospects-prospection-commerciale-par-voie-postale
+
